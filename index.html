@@ -5,128 +5,185 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Excowork Loyalty Card</title>
-  <style>
-    * { box-sizing: border-box; }
+  
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      padding: 25px 16px;
-      background: #eaf0f5;
-      font-family: Arial, sans-serif;
-      color: #263746;
-    }
+:root {
+  --navy: #263746;
+  --blue: #547d9c;
+  --light-blue: #dce8f0;
+  --cream: #fbfaf5;
+  --muted: #87939c;
+}
 
-    .container {
-      max-width: 480px;
-      margin: auto;
-      background: #fff;
-      padding: 28px 22px;
-      border-radius: 25px;
-      border: 1px solid #d4dce3;
-      box-shadow: 7px 7px 0 #263746;
-    }
+body {
+  margin: 0;
+  padding: 24px 16px;
+  min-height: 100vh;
+  background: var(--light-blue);
+  font-family: Arial, sans-serif;
+  color: var(--navy);
+}
 
-    .logo {
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      margin-bottom: 32px;
-    }
+.container {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 30px 24px;
+  background: var(--cream);
+  border: 1.5px solid var(--navy);
+  border-radius: 30px;
+  box-shadow: 7px 7px 0 var(--navy);
+}
 
-    .logo span { color: #527c9e; }
+.logo {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 42px;
+}
 
-    h1 {
-      font-size: 30px;
-      margin-bottom: 8px;
-    }
+.logo span {
+  color: var(--blue);
+}
 
-    .subtitle {
-      color: #77838c;
-      line-height: 1.6;
-      margin-bottom: 28px;
-    }
+h1 {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0 0 10px;
+}
 
-    label {
-      display: block;
-      font-weight: bold;
-      margin: 18px 0 9px;
-    }
+h2 {
+  font-size: 22px;
+  margin: 0 0 12px;
+  letter-spacing: 2px;
+}
 
-    input {
-      width: 100%;
-      padding: 16px;
-      border: 1px solid #b9c3cb;
-      border-radius: 13px;
-      font-size: 16px;
-    }
+.subtitle {
+  color: #777e82;
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
 
-    button {
-      width: 100%;
-      padding: 17px;
-      border: none;
-      border-radius: 40px;
-      background: #263746;
-      color: white;
-      font-size: 17px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 25px;
-    }
+label {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 20px 0 10px;
+}
 
-    .note {
-      font-size: 13px;
-      color: #77838c;
-      line-height: 1.6;
-      margin-top: 18px;
-    }
+input {
+  width: 100%;
+  padding: 17px;
+  border: 1.5px solid #bfc7ca;
+  border-radius: 15px;
+  background: white;
+  font-size: 16px;
+  outline: none;
+}
 
-    #customerCard { display: none; }
+input:focus {
+  border-color: var(--blue);
+}
 
-    .card {
-      background: #263746;
-      color: white;
-      border-radius: 22px;
-      padding: 25px 18px;
-      margin-top: 25px;
-    }
+button {
+  width: 100%;
+  padding: 19px;
+  margin-top: 28px;
+  border: none;
+  border-radius: 50px;
+  background: var(--navy);
+  color: white;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+}
 
-    .stamp-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-      margin: 28px 0;
-    }
+button:active {
+  transform: scale(.98);
+}
 
-    .stamp {
-      aspect-ratio: 1;
-      border: 2px dashed #aab8c2;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      color: #dce5ec;
-    }
+.note {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 22px;
+}
 
-    .stamp.filled {
-      background: #e2eaf0;
-      border: 2px solid #e2eaf0;
-      color: #263746;
-      font-weight: bold;
-    }
+#customerCard {
+  display: none;
+}
 
-    .progress {
-      text-align: center;
-      font-size: 19px;
-      font-weight: bold;
-    }
+.card {
+  padding: 26px 20px;
+  margin-top: 25px;
+  border-radius: 25px;
+  background: var(--navy);
+  color: white;
+}
 
-    .back {
-      background: #eaf0f5;
-      color: #263746;
-      border: 1px solid #b9c3cb;
-    }
-  </style>
+.card p {
+  color: #d4dce2;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.stamp-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 32px 0 25px;
+}
+
+.stamp {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 2px dashed #a9b6bf;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e5eaf0;
+  font-size: 15px;
+}
+
+.stamp.filled {
+  background: #dce8f0;
+  border: 2px solid #dce8f0;
+  color: var(--navy);
+  font-weight: bold;
+}
+
+.progress {
+  text-align: center;
+  font-size: 19px;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+.back {
+  background: transparent;
+  border: 1.5px solid #bfc7ca;
+  color: var(--navy);
+}
+
+@media (max-width: 360px) {
+  .container {
+    padding: 24px 17px;
+  }
+
+  h1 {
+    font-size: 27px;
+  }
+
+  .stamp-grid {
+    gap: 7px;
+  }
+}
+
 </head>
 <body>
 
