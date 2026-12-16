@@ -473,18 +473,38 @@
   </main>
 
   <script>
-    const form = document.getElementById('registerForm');
+  const form = document.getElementById('registerForm');
 
-    form.addEventListener('submit', function(event) {
-      event.preventDefault();
+  const API_URL = 'https://script.google.com/macros/s/AKfycbyGAypvDUNEC-sTiPg4jhjLoWnVEykWtNARyxg_eIzooIXiU72HMy69GpFTqvhvoKG43g/exec';
 
-      const name = document.getElementById('name').value.trim();
-      const phone = document.getElementById('phone').value.trim();
+  form.addEventListener('submit', async function(event) {
+    event.preventDefault();
 
-      if (!name || !phone) {
-        alert('Please complete your information.');
-        return;
-      }
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const submitButton = form.querySelector('button[type="submit"]');
+
+    if (!name || !phone) {
+      alert('Please complete your information.');
+      return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'Submitting...';
+
+    try {
+      await fetch(API_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'text/plain;charset=UTF-8'
+        },
+        body: JSON.stringify({
+          action: 'register',
+          name: name,
+          phone: phone
+        })
+      });
 
       document.getElementById('customerName').textContent = name;
       document.getElementById('memberName').textContent = name;
@@ -503,16 +523,24 @@
       document.getElementById('register').style.display = 'none';
       document.getElementById('customerCard').style.display = 'block';
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    function goBack() {
-      document.getElementById('customerCard').style.display = 'none';
-      document.getElementById('register').style.display = 'block';
+      alert('Permintaan pendaftaran sudah dikirim. Silakan tunggu persetujuan staff Excowork.');
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    } catch (error) {
+      alert('Koneksi bermasalah. Silakan coba kembali.');
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = 'Create My Loyalty Card →';
     }
-  </script>
+  });
+
+  function goBack() {
+    document.getElementById('customerCard').style.display = 'none';
+    document.getElementById('register').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
 
 </body>
 </html>
