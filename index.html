@@ -474,10 +474,13 @@
   </main>
 
   
+
 <script>
   const form = document.getElementById('registerForm');
 
   const API_URL = 'https://script.google.com/macros/s/AKfycbyGAypvDUNEC-sTiPg4jhjLoWnVEykWtNARyxg_eIzooIXiU72HMy69GpFTqvhvoKG43g/exec';
+
+  let requestFinished = false;
 
   form.addEventListener('submit', function(event) {
     event.preventDefault();
@@ -492,10 +495,11 @@
     }
 
     button.disabled = true;
-    button.textContent = 'Submitting...';
+    button.textContent = 'Loading your card...';
+    requestFinished = false;
 
     const iframe = document.createElement('iframe');
-    iframe.name = 'excoworkRegisterFrame';
+    iframe.name = 'excoworkLoginFrame';
     iframe.style.display = 'none';
 
     const requestForm = document.createElement('form');
@@ -521,9 +525,7 @@
     document.body.appendChild(iframe);
     document.body.appendChild(requestForm);
 
-    let finished = false;
-
-    function finish() {
+    function cleanup() {
       button.disabled = false;
       button.textContent = 'Create My Loyalty Card →';
       iframe.remove();
@@ -531,66 +533,67 @@
     }
 
     function receiveResponse(event) {
-      if (event.source !== iframe.contentWindow) return;
-
       const data = event.data;
 
       if (!data || data.type !== 'EXCOWORK_REGISTER_RESULT') return;
-      if (finished) return;
+      if (requestFinished) return;
 
-      finished = true;
+      requestFinished = true;
       window.removeEventListener('message', receiveResponse);
-      finish();
+      clearTimeout(timeout);
+      cleanup();
 
       if (!data.success) {
-        alert(data.message || 'Registration failed. Please try again.');
+        alert(data.message || 'Unable to load your card.');
         return;
       }
 
-      document.getElementById('customerName').textContent = name;
-      document.getElementById('memberName').textContent = name;
-      document.getElementById('memberPhone').textContent = phone;
-
+      document.getElementById('customerName').textContent = data.name;
+      document.getElementById('memberName').textContent = data.name;
+      document.getElementById('memberPhone').textContent = data.phone;
       document.getElementById('memberId').textContent =
         'CUSTOMER ID: ' + data.customer_id;
 
       document.getElementById('memberStatus').textContent =
-        'STATUS: ' + data.status;
+        'LOYALTY MEMBER';
 
+      const total = Math.max(0, Math.min(5, Number(data.total_stamps) || 0));
       const stampContainer = document.getElementById('stamps');
       stampContainer.innerHTML = '';
 
       for (let i = 1; i <= 5; i++) {
         const stamp = document.createElement('div');
         stamp.className = 'stamp';
-        stamp.textContent = String(i).padStart(2, '0');
+        stamp.textContent = i <= total ? '✓' : String(i).padStart(2, '0');
         stampContainer.appendChild(stamp);
       }
 
       const progress = document.querySelector('.progress-row span:last-child');
-      if (progress) progress.textContent = '0 / 5';
+      if (progress) progress.textContent = total + ' / 5';
 
       document.getElementById('register').style.display = 'none';
       document.getElementById('customerCard').style.display = 'block';
 
-      alert(data.message || 'Registration successful!');
+      alert(data.is_new
+        ? 'Your Excowork Loyalty Card has been created!'
+        : 'Welcome back! Your existing loyalty card is ready.');
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     window.addEventListener('message', receiveResponse);
 
-    requestForm.submit();
+    const timeout = setTimeout(function() {
+      if (requestFinished) return;
 
-    setTimeout(function() {
-      if (finished) return;
-
-      finished = true;
+      requestFinished = true;
       window.removeEventListener('message', receiveResponse);
-      finish();
+      cleanup();
 
-      alert('Server belum memberikan jawaban. Silakan coba kembali.');
+      alert('The server is taking too long. Please try again.');
     }, 30000);
+
+    requestForm.submit();
   });
 
   function goBack() {
@@ -599,6 +602,7 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 </script>
+
 
 
 </body>
