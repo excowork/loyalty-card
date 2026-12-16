@@ -473,43 +473,89 @@
 
   </main>
 
-  <script>
+  
+<script>
   const form = document.getElementById('registerForm');
 
   const API_URL = 'https://script.google.com/macros/s/AKfycbyGAypvDUNEC-sTiPg4jhjLoWnVEykWtNARyxg_eIzooIXiU72HMy69GpFTqvhvoKG43g/exec';
 
-  form.addEventListener('submit', async function(event) {
+  form.addEventListener('submit', function(event) {
     event.preventDefault();
 
     const name = document.getElementById('name').value.trim();
     const phone = document.getElementById('phone').value.trim();
-    const submitButton = form.querySelector('button[type="submit"]');
+    const button = form.querySelector('button[type="submit"]');
 
     if (!name || !phone) {
       alert('Please complete your information.');
       return;
     }
 
-    submitButton.disabled = true;
-    submitButton.textContent = 'Submitting...';
+    button.disabled = true;
+    button.textContent = 'Submitting...';
 
-    try {
-      await fetch(API_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: {
-          'Content-Type': 'text/plain;charset=UTF-8'
-        },
-        body: JSON.stringify({
-          action: 'register',
-          name: name,
-          phone: phone
-        })
-      });
+    const iframe = document.createElement('iframe');
+    iframe.name = 'excoworkRegisterFrame';
+    iframe.style.display = 'none';
+
+    const requestForm = document.createElement('form');
+    requestForm.method = 'POST';
+    requestForm.action = API_URL;
+    requestForm.target = iframe.name;
+    requestForm.style.display = 'none';
+
+    const fields = {
+      action: 'register',
+      name: name,
+      phone: phone
+    };
+
+    Object.keys(fields).forEach(function(key) {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = key;
+      input.value = fields[key];
+      requestForm.appendChild(input);
+    });
+
+    document.body.appendChild(iframe);
+    document.body.appendChild(requestForm);
+
+    let finished = false;
+
+    function finish() {
+      button.disabled = false;
+      button.textContent = 'Create My Loyalty Card →';
+      iframe.remove();
+      requestForm.remove();
+    }
+
+    function receiveResponse(event) {
+      if (event.source !== iframe.contentWindow) return;
+
+      const data = event.data;
+
+      if (!data || data.type !== 'EXCOWORK_REGISTER_RESULT') return;
+      if (finished) return;
+
+      finished = true;
+      window.removeEventListener('message', receiveResponse);
+      finish();
+
+      if (!data.success) {
+        alert(data.message || 'Registration failed. Please try again.');
+        return;
+      }
 
       document.getElementById('customerName').textContent = name;
       document.getElementById('memberName').textContent = name;
       document.getElementById('memberPhone').textContent = phone;
+
+      document.getElementById('memberId').textContent =
+        'CUSTOMER ID: ' + data.customer_id;
+
+      document.getElementById('memberStatus').textContent =
+        'STATUS: ' + data.status;
 
       const stampContainer = document.getElementById('stamps');
       stampContainer.innerHTML = '';
@@ -521,19 +567,30 @@
         stampContainer.appendChild(stamp);
       }
 
+      const progress = document.querySelector('.progress-row span:last-child');
+      if (progress) progress.textContent = '0 / 5';
+
       document.getElementById('register').style.display = 'none';
       document.getElementById('customerCard').style.display = 'block';
 
-      alert('Permintaan pendaftaran sudah dikirim. Silakan tunggu persetujuan staff Excowork.');
+      alert(data.message || 'Registration successful!');
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
-
-    } catch (error) {
-      alert('Koneksi bermasalah. Silakan coba kembali.');
-    } finally {
-      submitButton.disabled = false;
-      submitButton.textContent = 'Create My Loyalty Card →';
     }
+
+    window.addEventListener('message', receiveResponse);
+
+    requestForm.submit();
+
+    setTimeout(function() {
+      if (finished) return;
+
+      finished = true;
+      window.removeEventListener('message', receiveResponse);
+      finish();
+
+      alert('Server belum memberikan jawaban. Silakan coba kembali.');
+    }, 30000);
   });
 
   function goBack() {
@@ -542,6 +599,7 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 </script>
+
 
 </body>
 </html>
