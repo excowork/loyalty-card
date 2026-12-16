@@ -4,274 +4,513 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Excowork Loyalty Card</title>
+  <meta name="theme-color" content="#263746">
+  <title>Excowork | Digital Loyalty Card</title>
+
   <style>
-* {
-  box-sizing: border-box;
-}
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
 
-:root {
-  --navy: #263746;
-  --blue: #547d9c;
-  --light-blue: #dce8f0;
-  --cream: #fbfaf5;
-  --muted: #87939c;
-}
+    :root {
+      --navy: #263746;
+      --navy-light: #344d60;
+      --cream: #f8f5ed;
+      --cream-dark: #e9e2d4;
+      --blue: #8da8bc;
+      --text: #263746;
+      --muted: #87919a;
+      --white: #ffffff;
+    }
 
-body {
-  margin: 0;
-  padding: 24px 16px;
-  min-height: 100vh;
-  background: var(--light-blue);
-  font-family: Arial, sans-serif;
-  color: var(--navy);
-}
+    * {
+      box-sizing: border-box;
+    }
 
-.container {
-  width: 100%;
-  max-width: 480px;
-  margin: 0 auto;
-  padding: 30px 24px;
-  background: var(--cream);
-  border: 1.5px solid var(--navy);
-  border-radius: 30px;
-  box-shadow: 7px 7px 0 var(--navy);
-}
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 35px 16px;
+      background: #e9eff2;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+    }
 
-.logo {
-  font-size: 24px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  margin-bottom: 42px;
-}
+    button, input {
+      font: inherit;
+    }
 
-.logo span {
-  color: var(--blue);
-}
+    .container {
+      max-width: 450px;
+      margin: auto;
+    }
 
-h1 {
-  font-size: 32px;
-  font-weight: 800;
-  margin: 0 0 10px;
-}
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
 
-h2 {
-  font-size: 22px;
-  margin: 0 0 12px;
-  letter-spacing: 2px;
-}
+    .brand-name {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
 
-.subtitle {
-  color: #777e82;
-  font-size: 16px;
-  line-height: 1.7;
-  margin-bottom: 30px;
-}
+    .brand-name span {
+      color: #6688a2;
+    }
 
-label {
-  display: block;
-  font-size: 15px;
-  font-weight: 700;
-  margin: 20px 0 10px;
-}
+    .brand-tag {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #788896;
+      font-weight: 700;
+    }
 
-input {
-  width: 100%;
-  padding: 17px;
-  border: 1.5px solid #bfc7ca;
-  border-radius: 15px;
-  background: white;
-  font-size: 16px;
-  outline: none;
-}
+    .panel {
+      background: var(--cream);
+      border: 1px solid #d8d2c6;
+      border-radius: 25px;
+      padding: 30px 25px;
+      box-shadow: 0 12px 35px rgba(38,55,70,.10);
+    }
 
-input:focus {
-  border-color: var(--blue);
-}
+    .eyebrow {
+      color: #71869a;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
 
-button {
-  width: 100%;
-  padding: 19px;
-  margin-top: 28px;
-  border: none;
-  border-radius: 50px;
-  background: var(--navy);
-  color: white;
-  font-size: 17px;
-  font-weight: 800;
-  cursor: pointer;
-}
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      line-height: 1.2;
+      margin: 12px 0;
+      color: var(--navy);
+    }
 
-button:active {
-  transform: scale(.98);
-}
+    .description {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #78818a;
+      margin-bottom: 27px;
+    }
 
-.note {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-  margin-top: 22px;
-}
+    .form-group {
+      margin-bottom: 19px;
+    }
 
-#customerCard {
-  display: none;
-}
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
 
-.card {
-  padding: 26px 20px;
-  margin-top: 25px;
-  border-radius: 25px;
-  background: var(--navy);
-  color: white;
-}
+    input {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #d7d1c6;
+      background: white;
+      border-radius: 12px;
+      font-size: 14px;
+      outline: none;
+      color: var(--navy);
+    }
 
-.card p {
-  color: #d4dce2;
-  font-size: 14px;
-  line-height: 1.6;
-}
+    input:focus {
+      border-color: #68859d;
+      box-shadow: 0 0 0 3px rgba(104,133,157,.12);
+    }
 
-.stamp-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-  margin: 32px 0 25px;
-}
+    .primary-btn {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      background: var(--navy);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+      margin-top: 25px;
+    }
 
-.stamp {
-  width: 100%;
-  aspect-ratio: 1;
-  border: 2px dashed #a9b6bf;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #e5eaf0;
-  font-size: 15px;
-}
+    .primary-btn:hover {
+      background: var(--navy-light);
+      transform: translateY(-2px);
+    }
 
-.stamp.filled {
-  background: #dce8f0;
-  border: 2px solid #dce8f0;
-  color: var(--navy);
-  font-weight: bold;
-}
+    .disclaimer {
+      color: #92999e;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.7;
+      margin-top: 22px;
+    }
 
-.progress {
-  text-align: center;
-  font-size: 19px;
-  font-weight: bold;
-  margin-top: 25px;
-}
+    /* CUSTOMER CARD */
 
-.back {
-  background: transparent;
-  border: 1.5px solid #bfc7ca;
-  color: var(--navy);
-}
+    #customerCard {
+      display: none;
+    }
 
-@media (max-width: 360px) {
-  .container {
-    padding: 24px 17px;
-  }
+    .greeting {
+      margin-bottom: 20px;
+    }
 
-  h1 {
-    font-size: 27px;
-  }
+    .greeting h1 {
+      font-size: 29px;
+    }
 
-  .stamp-grid {
-    gap: 7px;
-  }
-}
-</style>
+    .loyalty-card {
+      background: var(--navy);
+      border-radius: 22px;
+      padding: 25px 22px;
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .loyalty-card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 50%;
+      right: -80px;
+      top: -80px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-logo {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+    }
+
+    .card-label {
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: #b6c4ce;
+    }
+
+    .card-divider {
+      height: 1px;
+      background: rgba(255,255,255,.17);
+      margin: 22px 0;
+    }
+
+    .member-label {
+      color: #aabac6;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .member-name {
+      font-size: 21px;
+      font-weight: 700;
+      margin-top: 7px;
+      word-break: break-word;
+    }
+
+    .member-phone {
+      color: #b9c7d0;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .stamp-heading {
+      margin-top: 28px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .stamp-description {
+      color: #b9c7d0;
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    .stamp-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px;
+      margin: 23px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stamp {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1px dashed #9aaebb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #dce5eb;
+    }
+
+    .stamp.filled {
+      background: var(--cream);
+      border: 2px solid var(--cream);
+      color: var(--navy);
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .progress-count {
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    .reward {
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 19px;
+      margin-top: 18px;
+      color: var(--navy);
+    }
+
+    .reward-title {
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .reward-text {
+      font-size: 12px;
+      color: #78818a;
+      line-height: 1.6;
+      margin-top: 7px;
+    }
+
+    .secondary-btn {
+      display: block;
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 50px;
+      border: 1px solid #c9c5bb;
+      background: transparent;
+      color: var(--navy);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      color: #8b969d;
+      font-size: 10px;
+      letter-spacing: 1px;
+      margin-top: 30px;
+    }
+
+    @media(max-width: 360px) {
+      .panel {
+        padding: 24px 17px;
+      }
+
+      h1 {
+        font-size: 31px;
+      }
+
+      .stamp-grid {
+        gap: 6px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-
   <main class="container">
-    <div class="logo">EXCO<span>WORK</span></div>
 
-    <section id="register">
-      <h1>Loyalty Card</h1>
-      <p class="subtitle">
-        More visits, more rewards! Collect 5 stamps
-        and enjoy 1 free rental from Excowork.
+    <header class="brand">
+      <div class="brand-name">EXCO<span>WORK</span></div>
+      <div class="brand-tag">WORK BETTER.</div>
+    </header>
+
+    <!-- REGISTRATION PAGE -->
+
+    <section class="panel" id="register">
+
+      <div class="eyebrow">A little appreciation</div>
+
+      <h1>Good things<br>come back.</h1>
+
+      <p class="description">
+        Your visits mean a lot to us.
+        Collect 5 stamps and enjoy 1 free rental
+        at Excowork!
       </p>
 
       <form id="registerForm">
-        <label for="name">Full name</label>
-        <input id="name" type="text"
-          placeholder="Enter your name" required>
 
-        <label for="phone">Phone number</label>
-        <input id="phone" type="tel"
-          placeholder="812 3456 7890" required>
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input
+            type="text"
+            id="name"
+            placeholder="Enter your full name"
+            maxlength="60"
+            required
+          >
+        </div>
 
-        <button type="submit">Open my card</button>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input
+            type="tel"
+            id="phone"
+            placeholder="Enter your phone number"
+            maxlength="20"
+            required
+          >
+        </div>
+
+        <button class="primary-btn" type="submit">
+          Create My Loyalty Card →
+        </button>
+
       </form>
 
-      <p class="note">
-        Already registered? Use the same name and
-        phone number to access your loyalty card.
+      <p class="disclaimer">
+        By joining, you can enjoy exclusive rewards
+        from Excowork. Terms and conditions apply.
       </p>
+
     </section>
 
+    <!-- CUSTOMER LOYALTY CARD -->
+
     <section id="customerCard">
-      <p class="subtitle">Your Excowork Loyalty Card</p>
-      <h1 id="customerName"></h1>
-      <p id="customerPhone"></p>
 
-      <div class="card">
-        <h2>EXCOWORK</h2>
-        <p>Collect 5 stamps, get 1 free rental!</p>
+      <div class="greeting">
+        <div class="eyebrow">Welcome to Excowork</div>
+        <h1>Hello, <span id="customerName"></span>!</h1>
+        <p class="description">
+          Your loyalty journey starts here.
+        </p>
+      </div>
 
-        <div class="stamp-grid" id="stamps"></div>
+      <div class="loyalty-card">
 
-        <div class="progress" id="progress">
-          0 / 5 stamps
+        <div class="card-top">
+          <div class="card-logo">EXCOWORK</div>
+          <div class="card-label">LOYALTY CARD</div>
+        </div>
+
+        <div class="card-divider"></div>
+
+        <div class="member-label">Card Holder</div>
+        <div class="member-name" id="memberName"></div>
+        <div class="member-phone" id="memberPhone"></div>
+
+        <div class="stamp-heading">YOUR STAMP COLLECTION</div>
+
+        <div class="stamp-description">
+          Collect 5 stamps to unlock your reward.
+        </div>
+
+        <div class="stamp-grid" id="stamps">
+        </div>
+
+        <div class="progress-row">
+          <span>Stamp progress</span>
+          <span class="progress-count">0 / 5</span>
+        </div>
+
+        <div class="card-divider"></div>
+
+        <div class="card-label">
+          THANK YOU FOR CHOOSING EXCOWORK
+        </div>
+
+      </div>
+
+      <div class="reward">
+        <div class="reward-title">YOUR NEXT REWARD</div>
+        <div class="reward-text">
+          Complete 5 stamps and get 1 FREE rental.
+          Keep collecting and enjoy the benefits!
         </div>
       </div>
 
-      <p class="note">
-        Keep visiting Excowork and collect your rewards!
+      <button class="secondary-btn" onclick="goBack()">
+        Back to Home
+      </button>
+
+      <p class="disclaimer">
+        Your loyalty card is currently a demo.
+        Official stamps will be updated by Excowork staff.
       </p>
 
-      <button class="back" onclick="goBack()">
-        Back
-      </button>
     </section>
+
+    <footer>
+      EXCOWORK © 2026 · WORK BETTER, TOGETHER.
+    </footer>
+
   </main>
 
   <script>
-    const form = document.getElementById("registerForm");
+    const form = document.getElementById('registerForm');
 
-    form.addEventListener("submit", function(e) {
-      e.preventDefault();
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
 
-      const name = document.getElementById("name").value.trim();
-      const phone = document.getElementById("phone").value.trim();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
 
-      if (!name || !phone) return;
+      if (!name || !phone) {
+        alert('Please complete your information.');
+        return;
+      }
 
-      document.getElementById("customerName").textContent = name;
-      document.getElementById("customerPhone").textContent = phone;
+      document.getElementById('customerName').textContent = name;
+      document.getElementById('memberName').textContent = name;
+      document.getElementById('memberPhone').textContent = phone;
 
-      document.getElementById("register").style.display = "none";
-      document.getElementById("customerCard").style.display = "block";
-
-      const stamps = document.getElementById("stamps");
-      stamps.innerHTML = "";
+      const stampContainer = document.getElementById('stamps');
+      stampContainer.innerHTML = '';
 
       for (let i = 1; i <= 5; i++) {
-        const stamp = document.createElement("div");
-        stamp.className = "stamp";
-        stamp.textContent = String(i).padStart(2, "0");
-        stamps.appendChild(stamp);
+        const stamp = document.createElement('div');
+        stamp.className = 'stamp';
+        stamp.textContent = String(i).padStart(2, '0');
+        stampContainer.appendChild(stamp);
       }
+
+      document.getElementById('register').style.display = 'none';
+      document.getElementById('customerCard').style.display = 'block';
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     function goBack() {
-      document.getElementById("customerCard").style.display = "none";
-      document.getElementById("register").style.display = "block";
+      document.getElementById('customerCard').style.display = 'none';
+      document.getElementById('register').style.display = 'block';
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   </script>
 
